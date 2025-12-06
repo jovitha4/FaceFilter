@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.js"></script>
+    <script src="https://unpkg.com/ml5@1/dist/ml5.js"></script>
+
+
+    <style>
+        body{
+            background: url(image.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            color: white;
+        }
+
+        h2{
+            color: black;
+            background-color: white;
+            text-align: center;
+        }
+
+        .container{
+            height: 100vh;
+            display: flex;
+            justify-content: space-between;
+
+        }
+        .left{
+            background-color: black;
+            overflow-y: scroll;
+            text-align: center;
+            width: 40vw;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+        }
+
+        .card img{
+            height: 200px;
+            width: 200px;
+            border: 10px solid green;
+            border-radius: 10px;
+        }
+    </style>
+
+</head>
+<body>
+<h2> Filters </h2>
+    <div class="container">
+  <div class="left">
+        
+        <label class="card upload-card">
+         
+            <img src="img.png" height="200" width="200"><br>
+               <input type="file" accept="image/*" onchange="uploadFilter(event)"> <br>
+            <span> Upload Filter </span>
+        </label>
+        <div class="card" onclick="selectFilter('cat.png')">
+            <img src="cat.png" height="200">
+            <p> Cat Filter </p>
+        </div>
+        <div class="card" onclick="selectFilter('dog.png')">
+            <img src="dog.png"  height="200">
+            <p> Dog Filter </p>
+        </div>
+        <div class="card" onclick="selectFilter('panda.png')">
+            <img src="panda.png" height="200">
+            <p> Panda Filter </p>
+        </div>
+        <div class="card" onclick="selectFilter('lion.png')">
+            <img src="lion.png" height="200">
+            <p> Lion Filter </p>
+        </div>
+        <div class="card" onclick="selectFilter('tiger.png')">
+            <img src="tiger.png" height="200">
+            <p> Tiger Filter </p>
+        </div>
+    </div>
+    <div class="right">
+        <div id="canvas-holder">
+        </div>
+        <button onclick="capturePhoto()"> Capture </button>
+    </div>
+    </div>
+  
+    <script src="sketch.js"></script>
+</body>
+</html>
